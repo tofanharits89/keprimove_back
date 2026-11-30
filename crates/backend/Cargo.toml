@@ -1,0 +1,45 @@
+[package]
+name = "backend"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+shared = { path = "../shared" }
+
+# Async runtime & Web framework
+tokio = { version = "1.38", features = ["full"] }
+axum = { version = "0.7", features = ["macros"] }
+tower-http = { version = "0.5", features = ["cors", "trace"] }
+tower-cookies = "0.10"
+
+# Database (MySQL)
+sqlx = { version = "0.7", features = ["runtime-tokio", "tls-rustls", "mysql", "macros", "migrate", "chrono", "uuid"] }
+
+# HTTP Client (Strava API)
+reqwest = { version = "0.12", features = ["json", "rustls-tls"], default-features = false }
+
+# Email (SMTP)
+lettre = { version = "0.11", default-features = false, features = ["tokio1", "tokio1-rustls-tls", "smtp-transport", "builder"] }
+
+# Serialization & Data Types
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1.8", features = ["v4", "serde"] }
+
+# Security & Password Hashing
+argon2 = "0.5"
+password-hash = { version = "0.5", features = ["rand_core"] }
+
+# Config & Logging
+dotenvy = "0.15"
+urlencoding = "2.1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Error Handling
+thiserror = "1.0"
+anyhow = "1.0"
+
+# Excel (.xlsx) Export
+rust_xlsxwriter = "0.79"

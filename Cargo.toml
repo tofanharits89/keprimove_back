@@ -1,0 +1,6 @@
+[workspace]
+members = [
+    "crates/shared",
+    "crates/backend",
+]
+resolver = "2"

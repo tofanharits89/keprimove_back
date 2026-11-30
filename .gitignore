@@ -1,0 +1,11 @@
+# Hasil build / kompilasi Rust (Wajib, ukurannya ratusan MB - GB)
+target/
+
+# File rahasia kredensial (Database MySQL, Strava Secret, SMTP)
+.env
+*.env.local
+
+# File log & editor
+*.log
+.vscode/
+.idea/
